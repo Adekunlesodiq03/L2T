@@ -2,7 +2,8 @@ import { Building2 } from "lucide-react";
 import Link from "next/link";
 import { login } from "./actions";
 
-export default function LoginPage({ searchParams }: { searchParams: { message: string } }) {
+export default async function LoginPage(props: { searchParams: Promise<{ message?: string }> }) {
+  const searchParams = await props.searchParams;
   return (
     <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8 bg-[var(--background)]">
       <div className="sm:mx-auto sm:w-full sm:max-w-sm">

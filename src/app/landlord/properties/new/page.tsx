@@ -2,7 +2,8 @@ import { Building2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { addProperty } from "./actions";
 
-export default function NewPropertyPage({ searchParams }: { searchParams: { message: string } }) {
+export default async function NewPropertyPage(props: { searchParams: Promise<{ message?: string }> }) {
+  const searchParams = await props.searchParams;
   return (
     <div className="min-h-screen bg-[var(--background)] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">

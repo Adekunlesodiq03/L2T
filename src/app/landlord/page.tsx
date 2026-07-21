@@ -62,7 +62,7 @@ export default async function LandlordDashboard() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-[var(--foreground)]">Landlord Dashboard</h1>
-            <p className="mt-1 text-sm text-[var(--muted-foreground)]">Welcome back, {profile.email}</p>
+            <p className="mt-1 text-sm text-[var(--muted-foreground)]">Welcome back, {profile?.email || 'Landlord'}</p>
           </div>
           <div className="flex gap-4">
             <Link
@@ -141,7 +141,7 @@ export default async function LandlordDashboard() {
               </ul>
             )}
             <div className="border-t border-[var(--border)] px-6 py-4">
-              <Link href="/landlord/properties" className="text-sm font-medium text-[var(--primary)] hover:text-[var(--primary)]/80">View all properties →</Link>
+              <Link href="/landlord/properties/new" className="text-sm font-medium text-[var(--primary)] hover:text-[var(--primary)]/80">Add more properties →</Link>
             </div>
           </div>
 
