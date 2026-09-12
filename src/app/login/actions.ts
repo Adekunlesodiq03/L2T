@@ -7,19 +7,28 @@ import { createClient } from '@/utils/supabase/server'
 export async function login(formData: FormData) {
   const supabase = await createClient()
 
-  // type-casting here for simplicity
   const data = {
     email: formData.get('email') as string,
     password: formData.get('password') as string,
   }
 
-  const { error } = await supabase.auth.signInWithPassword(data)
+  const { data: authData, error } = await supabase.auth.signInWithPassword(data)
 
-  if (error) {
-    // You could redirect to an error page or return the error
+  if (error || !authData.user) {
     redirect('/login?message=Could not authenticate user')
   }
 
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', authData.user.id)
+    .single()
+
   revalidatePath('/', 'layout')
-  redirect('/')
+
+  if (profile?.role === 'LANDLORD' || profile?.role === 'ADMIN') {
+    redirect('/landlord')
+  }
+
+  redirect('/tenant')
 }
