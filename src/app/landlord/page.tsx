@@ -5,7 +5,6 @@ import {
   Users,
   AlertCircle,
   CheckCircle2,
-  Clock,
   LogOut
 } from "lucide-react";
 import Link from "next/link";
@@ -22,11 +21,11 @@ export default async function LandlordDashboard() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('*')
+    .select('email, role')
     .eq('id', authData.user.id)
     .single();
 
-  if (profile?.role !== 'LANDLORD') {
+  if (profile?.role !== 'LANDLORD' && profile?.role !== 'ADMIN') {
     return (
       <div className="flex h-screen items-center justify-center flex-col text-center">
         <AlertCircle className="w-12 h-12 text-red-500 mb-4" />
@@ -37,19 +36,18 @@ export default async function LandlordDashboard() {
     );
   }
 
-  // Fetch properties belonging to the landlord
   const { data: properties } = await supabase
     .from('properties')
     .select('*')
+    .eq('landlord_id', authData.user.id)
     .order('created_at', { ascending: false });
 
   const totalProperties = properties?.length || 0;
-  
-  // Real data could replace these
+
   const stats = [
-    { name: "Total Properties", value: totalProperties.toString(), icon: Home, trend: "Live data" },
-    { name: "Active Leases", value: "0", icon: Users, trend: "Pending feature implementation" },
-    { name: "Monthly Revenue", value: "$0.00", icon: TrendingUp, trend: "Pending feature implementation" },
+    { name: "Total Properties", value: totalProperties.toString(), icon: Home, trend: "Your listings" },
+    { name: "Active Leases", value: "0", icon: Users, trend: "Not built yet" },
+    { name: "Monthly Revenue", value: "$0.00", icon: TrendingUp, trend: "Not built yet" },
   ];
 
   const recentActivity = [
@@ -84,7 +82,6 @@ export default async function LandlordDashboard() {
           </div>
         </div>
 
-        {/* Stats */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-8">
           {stats.map((stat) => (
             <div key={stat.name} className="relative overflow-hidden rounded-2xl bg-[var(--card)] px-6 py-8 shadow-sm border border-[var(--border)] transition-all hover:shadow-md">
@@ -106,7 +103,6 @@ export default async function LandlordDashboard() {
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {/* Properties List */}
           <div className="lg:col-span-2 overflow-hidden rounded-2xl bg-[var(--card)] shadow-sm border border-[var(--border)]">
             <div className="border-b border-[var(--border)] px-6 py-5">
               <h3 className="text-base font-semibold leading-6 text-[var(--foreground)]">Your Properties</h3>
@@ -145,7 +141,6 @@ export default async function LandlordDashboard() {
             </div>
           </div>
 
-          {/* Activity Feed */}
           <div className="overflow-hidden rounded-2xl bg-[var(--card)] shadow-sm border border-[var(--border)] h-fit">
             <div className="border-b border-[var(--border)] px-6 py-5">
               <h3 className="text-base font-semibold leading-6 text-[var(--foreground)]">Recent Activity</h3>
@@ -169,4 +164,3 @@ export default async function LandlordDashboard() {
     </div>
   );
 }
-
